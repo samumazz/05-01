@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>05/04 🤍</title>
+    <style>
+        :root {
+            --bg: #000000;
+            --primary: #ffffff;
+            --secondary: #444444;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            background: var(--bg);
+            color: var(--primary);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            height: 100vh;
+            display: flex; justify-content: center; align-items: center;
+            overflow: hidden;
+        }
+
+        /* Gestione sezioni: nasconde quelle non attive */
+        .section {
+            display: none; 
+            text-align: left;
+            max-width: 400px;
+            padding: 40px;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        .active {
+            display: block;
+            opacity: 1;
+        }
+
+        .label {
+            font-size: 0.6rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--secondary);
+            margin-bottom: 25px;
+            display: block;
+        }
+
+        h1 {
+            font-size: 1.6rem;
+            font-weight: 200;
+            line-height: 1.4;
+            margin: 0;
+            letter-spacing: -0.5px;
+        }
+
+        .highlight { color: var(--primary); font-weight: 500; }
+
+        .next-btn {
+            margin-top: 50px;
+            display: inline-block;
+            padding: 12px 30px;
+            border: 1px solid var(--secondary);
+            color: var(--primary);
+            cursor: pointer;
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            transition: 0.4s;
+        }
+
+        .next-btn:hover {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: var(--bg);
+        }
+
+        .ps-text {
+            font-size: 1.1rem;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .heart-trigger {
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: 0.5s;
+            user-select: none;
+        }
+
+        .heart-trigger:hover { transform: scale(1.1); }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="pasqua.mp3" type="audio/mp3">
+    </audio>
+
+    <div id="step1" class="section active" style="text-align: center;">
+        <div class="heart-trigger" onclick="startApp()">🤍</div>
+        <div style="margin-top: 30px; font-size: 0.6rem; letter-spacing: 4px; color: #222;">TAP TO OPEN</div>
+    </div>
+
+    <div id="step2" class="section">
+        <span class="label">Easter Edition // 2026</span>
+        <h1>quest'anno non mi serviranno sorprese<br>ho già te</h1>
+        <br>
+        <h1 class="highlight">Buona Pasqua, amoreee 🤍🤍🤍</h1>
+        <span class="label" style="margin-top: 40px; color: #555;">so che non centra nulla ma non posso fare a meno di dirtelo</span>
+        <h1 style="margin-top: 15px; font-size: 1.5rem;">TI AMOOO</h1>
+        <div class="next-btn" onclick="showStep(3)">leggi l'ultimo pensiero</div>
+    </div>
+
+    <div id="step3" class="section">
+        <span class="label">un'ultima cosa...</span>
+        <p class="ps-text">
+            sei la cosa bella che mi sia mai successa, grazie di esistere e di essere così come sei, ti amo tanto tanto tanto.
+        </p>
+        <div style="margin-top: 40px; font-size: 1.5rem;">🤍</div>
+    </div>
+
+    <script>
+        const music = document.getElementById('bg-music');
+
+        function startApp() {
+            music.play().catch(e => console.log("Audio play blocked by browser"));
+            showStep(2);
+        }
+
+        function showStep(n) {
+            // Nasconde tutte le sezioni
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            // Mostra quella richiesta
+            const next = document.getElementById('step' + n);
+            next.classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
